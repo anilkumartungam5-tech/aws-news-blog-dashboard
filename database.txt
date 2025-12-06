@@ -1,0 +1,17 @@
+create database newsblog;
+use newsblog;
+
+create table register(username varchar(30) primary key,
+password varchar(30),
+contact varchar(12),
+email varchar(30),
+address varchar(40),
+usertype varchar(30));
+
+create table post(post_id int primary key,
+post_title varchar(350),
+news_category varchar(150),
+content varchar(3000),
+post_date varchar(30),
+admin_name varchar(50));
+

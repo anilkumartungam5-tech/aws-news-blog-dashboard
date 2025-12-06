@@ -1,0 +1,60 @@
+<html>
+<head>
+<title>Online News Blog</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<style>
+body {
+  background-image: url("{{ url_for('static', filename='images/back.jpg') }}");  
+}
+</style>
+<body>
+<div class="main">
+  <div class="main_resize">
+    <div class="header">
+      <div class="logo">
+        <h1><span>AWS-Based Blog/News Dashboard Web Application</span><small></small></h1>
+      </div>
+    </div>
+    <div class="content">
+      <div class="content_bg">
+        <div class="menu_nav">
+     <ul>
+      <li><a href="ViewNews"><font size="3" color="black">View All News</a></li>
+      <li><a href="SearchNews"><font size="3" color="black">Search News By Filter</a></li>
+	  <li><a href="Logout"><font size="3" color="black">Logout</a></li>
+	</ul>
+        </div>
+        <div class="flower"><img src="{{ url_for('static', filename='images/header_images.jpg') }}" alt="" width="1010" height="200" /></center></div>
+      				<center>
+<form name="f1" method="post" action="/SearchNewsAction" onsubmit="return validate(this);">
+<br/>
+  <font size="5" align="left">Search News Screen</font><br/>
+   
+	<font size="3" color="red"><center>{{ msg|safe }}</center></font><br/>
+						
+						<table align="center" width="1%" >
+
+			
+			 <tr><td><font size="3" style="font-family: Comic Sans MS" color="black">Search&nbsp;Category</td>
+			 <td><select name="t1">
+			 <option value="Sports">Sports</option>
+			 <option value="Education">Education</option>
+			 <option value="Politics">Politics</option>
+			 <option value="Business">Business</option>
+			 <option value="Others">Others</option>
+			 </select>
+			 </td></tr>         
+		 
+
+			<tr><td></td><td><input type="submit" value="Submit"></td>
+			</table>
+				</div>	
+					
+				</div>
+				
+					
+	</body>
+</html>

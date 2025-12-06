@@ -1,0 +1,140 @@
+<html>
+<head>
+<title>Online News Blog</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script>
+function validate(formObj) {
+    if (formObj.title.value.trim().length === 0) {
+        alert("Please enter a Title");
+        formObj.title.focus();
+        return false;
+    }
+    return true;
+}
+
+// Image preview before upload
+function previewImage(event) {
+    const output = document.getElementById('preview');
+    output.src = URL.createObjectURL(event.target.files[0]);
+}
+</script>
+
+<style>
+body {
+  background-image: url("{{ url_for('static', filename='images/back.jpg') }}");
+}
+
+.update-box {
+    width: 60%;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+<div class="main">
+  <div class="main_resize">
+    <div class="header">
+      <div class="logo">
+        <h1><span>AWS-Based Blog/News Dashboard Web Application</span></h1>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="content_bg">
+        <div class="menu_nav">
+          <ul>
+            <li><a href="CreatePost"><font size="3" color="black">Create Post</font></a></li>
+            <li><a href="UpdatePost"><font size="3" color="black">Update Post</font></a></li>
+            <li><a href="DeletePost"><font size="3" color="black">Delete Post</font></a></li>
+            <li><a href="Logout"><font size="3" color="black">Logout</font></a></li>
+          </ul>
+        </div>
+
+        <div class="flower">
+          <img src="{{ url_for('static', filename='images/header_images.jpg') }}" width="1010" height="200"/>
+        </div>
+
+        <center>
+        <div class="update-box">
+
+        <h2>Update News Post Screen</h2>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+              {% for category, message in messages %}
+                  <p style="color: {% if category=='error' %}red{% elif category=='success' %}green{% else %}orange{% endif %};">
+                      {{ message }}
+                  </p>
+              {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('EditPostAction') }}" enctype="multipart/form-data" onsubmit="return validate(this);">
+        <table>
+
+            <tr>
+                <td><b>Post ID</b></td>
+                <td><input type="text" name="t1" value="{{ post_id }}" readonly></td>
+            </tr>
+
+            <tr>
+                <td><b>Title</b></td>
+                <td><input type="text" name="title" value="{{ title }}" size="60"></td>
+            </tr>
+
+            <tr>
+                <td><b>Category</b></td>
+                <td>
+                    <select name="category">
+                      {% for cat in categories %}
+                        <option value="{{ cat }}" {% if cat == category %}selected{% endif %}>{{ cat }}</option>
+                      {% endfor %}
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Current Image</b></td>
+                <td>
+                    <img src="{{ url_for('static', filename='news/' ~ post_id ~ '.jpg') }}" height="150" width="300">
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>News Content</b></td>
+                <td><textarea name="t2" rows="15" cols="60">{{ content }}</textarea></td>
+            </tr>
+
+            <tr>
+                <td><b>New Image (optional)</b></td>
+                <td>
+                    <input type="file" name="new_image" accept="image/*" onchange="previewImage(event)">
+                    <br>
+                    <img id="preview" height="150" style="margin-top:10px;">
+                </td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td><input type="submit" value="Submit"></td>
+            </tr>
+
+        </table>
+        </form>
+
+        </div>
+        </center>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
